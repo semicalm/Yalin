@@ -1,5 +1,7 @@
 # Yalın
 
+<img src="docs/simge.png" width="128" alt="Yalın simgesi">
+
 Reklam ve izleyici engelleyen, yalın ve hafif bir Android tarayıcısı (Kotlin + Android WebView).
 
 ## İndir
