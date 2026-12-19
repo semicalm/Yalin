@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Tarayıcım</string>
+    <string name="app_name">Yalın</string>
     <string name="url_hint">Ara veya adres yaz</string>
     <string name="back">Geri</string>
     <string name="forward">İleri</string>
@@ -31,7 +31,7 @@
     <string name="ok">Tamam</string>
     <string name="download_started">İndirme başladı: %1$s</string>
     <string name="no_app_for_link">Bu bağlantıyı açacak uygulama yok</string>
-    <string name="about_text">Tarayıcım, reklam ve izleyici engelleyen hafif bir Android tarayıcısıdır.\n\nYüklü kural sayısı: %1$d\nBu sayfada engellenen: %2$d\nToplam engellenen: %3$d\n\nEngel listesi: StevenBlack/hosts (MIT)</string>
+    <string name="about_text">Yalın, reklam ve izleyici engelleyen hafif bir Android tarayıcısıdır.\n\nYüklü kural sayısı: %1$d\nBu sayfada engellenen: %2$d\nToplam engellenen: %3$d\n\nEngel listesi: StevenBlack/hosts (MIT)</string>
     <string name="site_allowed">%1$s için engelleme kapatıldı</string>
     <string name="site_blocked">%1$s için engelleme açıldı</string>
 </resources>

@@ -1,4 +1,4 @@
-package com.semicalm.tarayicim
+package com.semicalm.yalin
 
 import android.content.Context
 import android.content.SharedPreferences

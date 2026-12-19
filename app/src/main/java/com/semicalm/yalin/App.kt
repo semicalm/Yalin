@@ -1,4 +1,4 @@
-package com.semicalm.tarayicim
+package com.semicalm.yalin
 
 import android.app.Application
 

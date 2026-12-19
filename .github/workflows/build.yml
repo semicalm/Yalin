@@ -29,12 +29,12 @@ jobs:
         run: ./gradlew --no-daemon assembleRelease
 
       - name: APK'yı yeniden adlandır
-        run: cp app/build/outputs/apk/release/app-release.apk Tarayicim.apk
+        run: cp app/build/outputs/apk/release/app-release.apk Yalin.apk
 
       - uses: actions/upload-artifact@v5
         with:
-          name: Tarayicim-apk
-          path: Tarayicim.apk
+          name: Yalin-apk
+          path: Yalin.apk
 
       # main dalına her gönderimde "son-surum" sürümünü güncelle; APK telefondan indirilebilir.
       - name: Sürümü yayınla
@@ -43,8 +43,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete son-surum --yes --cleanup-tag || true
-          gh release create son-surum Tarayicim.apk \
-            --title "Tarayıcım (son sürüm)" \
+          gh release create son-surum Yalin.apk \
+            --title "Yalın (son sürüm)" \
             --notes "Otomatik derleme: ${GITHUB_SHA::7}" \
             --target "$GITHUB_SHA" \
             --latest

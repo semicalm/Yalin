@@ -1,4 +1,4 @@
-package com.semicalm.tarayicim
+package com.semicalm.yalin
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

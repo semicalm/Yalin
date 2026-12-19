@@ -1,4 +1,4 @@
-package com.semicalm.tarayicim
+package com.semicalm.yalin
 
 import android.webkit.WebView
 import java.util.concurrent.atomic.AtomicInteger

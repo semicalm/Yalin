@@ -1,10 +1,10 @@
-# Tarayıcım
+# Yalın
 
-Reklam ve izleyici engelleyen, hafif bir Android tarayıcısı (Kotlin + Android WebView).
+Reklam ve izleyici engelleyen, yalın ve hafif bir Android tarayıcısı (Kotlin + Android WebView).
 
 ## İndir
 
-En güncel APK: **[Sürümler → son-surum](../../releases/tag/son-surum)** → `Tarayicim.apk`
+En güncel APK: **[Sürümler → son-surum](../../releases/tag/son-surum)** → `Yalin.apk`
 
 Telefonda açıp kurun (ilk seferde "bilinmeyen kaynaklardan yükleme" izni istenir).
 Her `main` gönderiminde GitHub Actions APK'yı yeniden derleyip bu sürümü günceller.

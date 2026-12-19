@@ -1,4 +1,4 @@
-package com.semicalm.tarayicim
+package com.semicalm.yalin
 
 import android.annotation.SuppressLint
 import android.app.DownloadManager

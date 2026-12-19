@@ -1,4 +1,4 @@
-package com.semicalm.tarayicim
+package com.semicalm.yalin
 
 import android.content.Context
 import android.net.Uri
@@ -149,7 +149,7 @@ object AdBlocker {
      */
     const val COSMETIC_JS = """
 (function(){
-  if (document.getElementById('__tarayicim_css')) return;
+  if (document.getElementById('__yalin_css')) return;
   var css = [
     'ins.adsbygoogle', '.adsbygoogle', '[id^="google_ads_"]', '[id^="div-gpt-ad"]',
     'iframe[src*="doubleclick.net"]', 'iframe[src*="googlesyndication.com"]',
@@ -158,7 +158,7 @@ object AdBlocker {
     '[data-ad-slot]', '[data-google-query-id]', 'amp-ad', 'amp-embed[type="taboola"]'
   ].join(',') + '{display:none !important;}';
   var s = document.createElement('style');
-  s.id = '__tarayicim_css';
+  s.id = '__yalin_css';
   s.textContent = css;
   (document.head || document.documentElement).appendChild(s);
 })();
