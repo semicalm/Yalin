@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tarayıcım</string>
+    <string name="url_hint">Ara veya adres yaz</string>
+    <string name="back">Geri</string>
+    <string name="forward">İleri</string>
+    <string name="home">Ana sayfa</string>
+    <string name="reload">Yenile</string>
+    <string name="menu">Menü</string>
+    <string name="tabs">Sekmeler</string>
+    <string name="shield">Engellenen reklamlar</string>
+
+    <string name="new_tab">Yeni sekme</string>
+    <string name="close_tab">Bu sekmeyi kapat</string>
+    <string name="adblock_enabled">Reklam engelleme</string>
+    <string name="adblock_this_site">Bu sitede engelle</string>
+    <string name="desktop_site">Masaüstü sitesi</string>
+    <string name="search_engine">Arama motoru</string>
+    <string name="update_filters">Filtre listesini güncelle</string>
+    <string name="clear_data">Tarama verilerini temizle</string>
+    <string name="share">Sayfayı paylaş</string>
+    <string name="about">Hakkında</string>
+
+    <string name="filters_updating">Filtre listesi indiriliyor…</string>
+    <string name="filters_updated">Filtre listesi güncellendi: %1$d kural</string>
+    <string name="filters_failed">Güncelleme başarısız: %1$s</string>
+    <string name="data_cleared">Çerezler, önbellek ve geçmiş temizlendi</string>
+    <string name="clear_data_confirm">Tüm çerezler, önbellek, form verileri ve geçmiş silinecek. Oturum açtığınız sitelerden çıkış yapılır.</string>
+    <string name="clear">Temizle</string>
+    <string name="cancel">Vazgeç</string>
+    <string name="ok">Tamam</string>
+    <string name="download_started">İndirme başladı: %1$s</string>
+    <string name="no_app_for_link">Bu bağlantıyı açacak uygulama yok</string>
+    <string name="about_text">Tarayıcım, reklam ve izleyici engelleyen hafif bir Android tarayıcısıdır.\n\nYüklü kural sayısı: %1$d\nBu sayfada engellenen: %2$d\nToplam engellenen: %3$d\n\nEngel listesi: StevenBlack/hosts (MIT)</string>
+    <string name="site_allowed">%1$s için engelleme kapatıldı</string>
+    <string name="site_blocked">%1$s için engelleme açıldı</string>
+</resources>
