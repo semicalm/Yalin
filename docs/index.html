@@ -13,13 +13,13 @@
   :root {
     --brand: #14917A; --brand-2: #0E6B5C; --bg: #F4F7F6; --card: #FFFFFF;
     --text: #1B2321; --muted: #5E6B67; --line: #E1E8E5; --ok: #14917A; --bad: #C2410C;
-    --field: #EEF2F0;
+    --field: #EEF2F0; --on-brand: #FFFFFF;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --brand: #5FD3B8; --brand-2: #2BB59A; --bg: #111615; --card: #1A201F;
       --text: #E6ECEA; --muted: #9AA8A3; --line: #2A3230; --ok: #5FD3B8; --bad: #FB923C;
-      --field: #232A28;
+      --field: #232A28; --on-brand: #0B1F1A;
     }
   }
   * { box-sizing: border-box; }
@@ -40,7 +40,7 @@
   }
   form.search input:focus { outline: 2px solid var(--brand); border-color: transparent; }
   form.search button {
-    width: 50px; height: 50px; border-radius: 25px; border: 0; background: var(--brand); color: #fff;
+    width: 50px; height: 50px; border-radius: 25px; border: 0; background: var(--brand); color: var(--on-brand);
     font-size: 20px; cursor: pointer;
   }
   .engine { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 22px; }
@@ -83,7 +83,7 @@
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     height: 42px; padding: 0 18px; border-radius: 21px; border: 0; cursor: pointer;
-    background: var(--brand); color: #fff; font: 600 15px system-ui, sans-serif;
+    background: var(--brand); color: var(--on-brand); font: 600 15px system-ui, sans-serif;
   }
   .btn.ghost { background: var(--field); color: var(--text); }
   .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
@@ -102,7 +102,7 @@
     border: 1px solid var(--line); background: transparent; color: var(--text);
     border-radius: 16px; padding: 6px 12px; font: 14px system-ui, sans-serif; cursor: pointer;
   }
-  .choices button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .choices button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
   details { margin-top: 8px; }
   details summary { cursor: pointer; color: var(--brand); font-weight: 600; }
   details p, details li { color: var(--muted); }

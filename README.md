@@ -8,7 +8,13 @@ Reklam ve izleyici engelleyen, yalın ve hafif bir Android tarayıcısı (Kotlin
 
 **Web sürümü (kurulum gerektirmez):** https://semicalm.github.io/Taray-c-m/
 
-Telefonda açın, Chrome menüsünden **Ana ekrana ekle**ye
+Telefonda açın, Chrome menüsünden **Ana ekrana ekle**'ye dokunun. Sayfa, Android'in
+**Özel DNS** ayarıyla tüm telefonda reklamları engellemeyi adım adım kurdurur ve
+korumanın açık olup olmadığını denetler.
+
+**Android uygulaması (APK):** [Sürümler → son-surum](../../releases/tag/son-surum) → `Yalin.apk`
+
+## Özellikler (Android uygulaması)
 
 - **Reklam engelleme**: Sayfadaki her istek kontrol edilir, engel listesindeki alan
   adlarına (ve alt alan adlarına) giden istekler boş yanıtla kesilir.
