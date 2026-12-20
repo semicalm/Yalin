@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yalın</title>
+<meta name="description" content="Yalın: reklamsız, sade internet. Telefonunuzda hiçbir şey kurmadan reklamları engelleyin.">
+<meta name="theme-color" content="#14917A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root {
+    --brand: #14917A; --brand-2: #0E6B5C; --bg: #F4F7F6; --card: #FFFFFF;
+    --text: #1B2321; --muted: #5E6B67; --line: #E1E8E5; --ok: #14917A; --bad: #C2410C;
+    --field: #EEF2F0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --brand: #5FD3B8; --brand-2: #2BB59A; --bg: #111615; --card: #1A201F;
+      --text: #E6ECEA; --muted: #9AA8A3; --line: #2A3230; --ok: #5FD3B8; --bad: #FB923C;
+      --field: #232A28;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  main { max-width: 560px; margin: 0 auto; padding: 28px 18px 48px; }
+
+  header { text-align: center; margin: 12px 0 22px; }
+  header img { width: 72px; height: 72px; }
+  header h1 { margin: 8px 0 0; font-size: 30px; letter-spacing: -0.5px; }
+  header p { margin: 2px 0 0; color: var(--muted); }
+
+  form.search { display: flex; gap: 8px; margin-bottom: 10px; }
+  form.search input {
+    flex: 1; min-width: 0; height: 50px; padding: 0 18px; border-radius: 25px;
+    border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 16px;
+  }
+  form.search input:focus { outline: 2px solid var(--brand); border-color: transparent; }
+  form.search button {
+    width: 50px; height: 50px; border-radius: 25px; border: 0; background: var(--brand); color: #fff;
+    font-size: 20px; cursor: pointer;
+  }
+  .engine { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+  .engine select { background: transparent; color: var(--brand); border: 0; font: inherit; font-weight: 600; }
+
+  .links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 26px; }
+  .links a, .links button {
+    display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px;
+    border-radius: 14px; text-decoration: none; color: var(--text); font-size: 12px;
+    background: transparent; border: 0; cursor: pointer; font-family: inherit; position: relative;
+  }
+  .links a:active, .links button:active { background: var(--field); }
+  .links .dot {
+    width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--card); border: 1px solid var(--line); font-weight: 700; font-size: 18px; color: var(--brand);
+  }
+  .links span.t { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .links .del {
+    position: absolute; top: 2px; right: 6px; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--bad); color: #fff; font-size: 12px; line-height: 20px; display: none;
+  }
+  .editing .links .del { display: block; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 18px; margin-bottom: 14px;
+  }
+  .card h2 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 6px 0; color: var(--muted); }
+
+  .status { display: flex; align-items: center; gap: 14px; }
+  .status .badge {
+    flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+    font-size: 24px; color: #fff; background: var(--muted);
+  }
+  .status.ok .badge { background: var(--ok); }
+  .status.bad .badge { background: var(--bad); }
+  .status h2 { margin: 0; }
+  .status p { margin: 2px 0 0; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: 42px; padding: 0 18px; border-radius: 21px; border: 0; cursor: pointer;
+    background: var(--brand); color: #fff; font: 600 15px system-ui, sans-serif;
+  }
+  .btn.ghost { background: var(--field); color: var(--text); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+  ol.steps { margin: 10px 0 4px; padding-left: 22px; }
+  ol.steps li { margin: 8px 0; }
+  ol.steps b { color: var(--text); }
+  .dns {
+    display: flex; align-items: center; gap: 8px; margin: 8px 0; padding: 8px 8px 8px 14px;
+    background: var(--field); border-radius: 12px;
+  }
+  .dns code { flex: 1; font: 600 15px ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+  .dns .btn { height: 36px; padding: 0 14px; font-size: 14px; }
+  .choices { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 4px; }
+  .choices button {
+    border: 1px solid var(--line); background: transparent; color: var(--text);
+    border-radius: 16px; padding: 6px 12px; font: 14px system-ui, sans-serif; cursor: pointer;
+  }
+  .choices button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  details { margin-top: 8px; }
+  details summary { cursor: pointer; color: var(--brand); font-weight: 600; }
+  details p, details li { color: var(--muted); }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+    background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 20px; font-size: 14px;
+    opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 26px; }
+  footer a { color: var(--brand); }
+  #install { display: none; }
+</style>
+</head>
+<body>
+<main id="app">
+  <header>
+    <img src="icon-192.png" alt="">
+    <h1>Yalın</h1>
+    <p>Reklamsız, sade internet</p>
+  </header>
+
+  <form class="search" id="searchForm" role="search">
+    <input id="q" type="search" placeholder="Ara veya adres yaz" autocomplete="off" enterkeyhint="go" aria-label="Ara veya adres yaz">
+    <button type="submit" aria-label="Ara">➜</button>
+  </form>
+  <div class="engine">Arama motoru:
+    <select id="engine" aria-label="Arama motoru"></select>
+  </div>
+
+  <div class="links" id="links"></div>
+
+  <section class="card">
+    <div class="status" id="status">
+      <div class="badge" id="badge">…</div>
+      <div>
+        <h2 id="statusTitle">Reklam koruması denetleniyor…</h2>
+        <p id="statusText">Birkaç saniye sürer.</p>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="recheck" type="button">Yeniden denetle</button>
+      <button class="btn" id="install" type="button">Ana ekrana ekle</button>
+    </div>
+  </section>
+
+  <section class="card" id="setup">
+    <h2>Tüm telefonda reklamları engelle</h2>
+    <p>Hiçbir uygulama kurmadan, Android'in kendi <b>Özel DNS</b> ayarıyla. Bir kere ayarlanır;
+      Chrome dahil tüm tarayıcılarda ve uygulamalarda reklam ve izleyicileri engeller.</p>
+
+    <div class="choices" id="providers" role="group" aria-label="Engelleme hizmeti"></div>
+    <p id="providerNote"></p>
+    <div class="dns">
+      <code id="dnsHost">dns.adguard-dns.com</code>
+      <button class="btn" id="copy" type="button">Kopyala</button>
+    </div>
+
+    <ol class="steps">
+      <li>Yukarıdaki adresi <b>Kopyala</b>.</li>
+      <li><b>Ayarlar</b>'ı açın, üstteki arama kutusuna <b>Özel DNS</b> yazın ve çıkan ayara girin.</li>
+      <li><b>Özel DNS sağlayıcı ana makine adı</b> seçeneğini işaretleyin.</li>
+      <li>Kopyaladığınız adresi yapıştırıp <b>Kaydet</b>'e dokunun.</li>
+      <li>Bu sayfaya dönüp <b>Yeniden denetle</b>'ye dokunun.</li>
+    </ol>
+
+    <details>
+      <summary>Ayarı bulamadım</summary>
+      <ul>
+        <li><b>Samsung:</b> Ayarlar → Bağlantılar → Diğer bağlantı ayarları → Özel DNS</li>
+        <li><b>Xiaomi / Redmi / POCO:</b> Ayarlar → Bağlantı ve paylaşım → Özel DNS</li>
+        <li><b>Google Pixel ve diğerleri:</b> Ayarlar → Ağ ve internet → Özel DNS</li>
+        <li><b>Huawei / Oppo / Realme:</b> Ayarlar'ın arama kutusuna "DNS" yazın.</li>
+      </ul>
+      <p>Özel DNS, Android 9 ve sonrasında vardır. iPhone'da bu ayar yoktur.</p>
+    </details>
+    <details>
+      <summary>Bir site ya da uygulama bozulursa</summary>
+      <p>Aynı ekranda <b>Kapalı</b> ya da <b>Otomatik</b> seçeneğine dönmeniz yeterli; her şey eski haline gelir.</p>
+    </details>
+    <details>
+      <summary>Bu güvenli mi?</summary>
+      <p>Telefonunuz, açtığınız sitelerin adreslerini sorgulamak için seçtiğiniz hizmeti kullanır ve
+        reklam sunucularının adreslerine yanıt alamaz. Sayfa içerikleri ve şifreleriniz bu hizmete gitmez;
+        bağlantı şifrelidir. Yine de hangi siteleri ziyaret ettiğinizi hizmet sağlayıcı görebilir.
+        AdGuard ve Mullvad bu kayıtları tutmadıklarını belirtir.</p>
+    </details>
+  </section>
+
+  <footer>
+    <p><button class="btn ghost" id="editLinks" type="button">Kısayolları düzenle</button></p>
+    <p>Yalın · <a href="https://github.com/semicalm/Taray-c-m">Kaynak kod</a></p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('yalin.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem('yalin.' + k, JSON.stringify(v)); } catch {} },
+  };
+  const toast = (msg) => {
+    const t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 1800);
+  };
+
+  // ---------- Arama
+  const ENGINES = {
+    duckduckgo: { name: 'DuckDuckGo', q: 'https://duckduckgo.com/?q=' },
+    google: { name: 'Google', q: 'https://www.google.com/search?q=' },
+    bing: { name: 'Bing', q: 'https://www.bing.com/search?q=' },
+    yandex: { name: 'Yandex', q: 'https://yandex.com.tr/search/?text=' },
+    startpage: { name: 'Startpage', q: 'https://www.startpage.com/do/search?q=' },
+  };
+  const engineSel = $('engine');
+  for (const [k, e] of Object.entries(ENGINES)) engineSel.add(new Option(e.name, k));
+  engineSel.value = store.get('engine', 'duckduckgo');
+  if (!ENGINES[engineSel.value]) engineSel.value = 'duckduckgo';
+  engineSel.onchange = () => store.set('engine', engineSel.value);
+
+  const toUrl = (text) => {
+    const t = text.trim();
+    if (!t) return null;
+    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(t)) return t;
+    if (!/\s/.test(t) && /^[^\s/]+\.[a-z]{2,}(:\d+)?(\/.*)?$/i.test(t)) return 'https://' + t;
+    return ENGINES[engineSel.value].q + encodeURIComponent(t);
+  };
+  $('searchForm').onsubmit = (e) => {
+    e.preventDefault();
+    const url = toUrl($('q').value);
+    if (url) location.href = url;
+  };
+
+  // ---------- Kısayollar
+  const DEFAULT_LINKS = [
+    { t: 'Vikipedi', u: 'https://tr.wikipedia.org' },
+    { t: 'YouTube', u: 'https://m.youtube.com' },
+    { t: 'Haritalar', u: 'https://www.openstreetmap.org' },
+    { t: 'Hava', u: 'https://www.mgm.gov.tr' },
+    { t: 'e-Devlet', u: 'https://www.turkiye.gov.tr' },
+    { t: 'Gmail', u: 'https://mail.google.com' },
+    { t: 'Çeviri', u: 'https://translate.google.com' },
+  ];
+  let links = store.get('links', DEFAULT_LINKS);
+  const renderLinks = () => {
+    const box = $('links'); box.innerHTML = '';
+    links.forEach((l, i) => {
+      const a = document.createElement('a');
+      a.href = l.u;
+      const dot = document.createElement('span'); dot.className = 'dot';
+      dot.textContent = (l.t || '?').trim().charAt(0).toLocaleUpperCase('tr');
+      const t = document.createElement('span'); t.className = 't'; t.textContent = l.t;
+      const del = document.createElement('span'); del.className = 'del'; del.textContent = '✕';
+      del.setAttribute('aria-label', l.t + ' kısayolunu sil');
+      a.append(dot, t, del);
+      a.onclick = (e) => {
+        if (!document.body.classList.contains('editing')) return;
+        e.preventDefault();
+        links.splice(i, 1); store.set('links', links); renderLinks();
+      };
+      box.append(a);
+    });
+    const add = document.createElement('button'); add.type = 'button';
+    add.innerHTML = '<span class="dot">+</span><span class="t">Ekle</span>';
+    add.onclick = () => {
+      const u = prompt('Kısayol adresi (ör. haberler.com):');
+      if (!u) return;
+      const url = toUrl(u);
+      if (!url || !/^https?:\/\//.test(url) || url.startsWith(ENGINES[engineSel.value].q)) { toast('Geçerli bir adres yazın'); return; }
+      const host = new URL(url).hostname.replace(/^www\./, '');
+      const name = prompt('Kısayol adı:', host.split('.')[0]) || host;
+      links.push({ t: name, u: url }); store.set('links', links); renderLinks();
+    };
+    box.append(add);
+  };
+  renderLinks();
+  $('editLinks').onclick = () => {
+    const on = document.body.classList.toggle('editing');
+    $('editLinks').textContent = on ? 'Bitti' : 'Kısayolları düzenle';
+    if (on) toast('Silmek için kısayola dokunun');
+  };
+
+  // ---------- DNS sağlayıcıları
+  const PROVIDERS = [
+    { id: 'adguard', name: 'AdGuard', host: 'dns.adguard-dns.com',
+      note: 'Önerilen. Reklam ve izleyicileri engeller.' },
+    { id: 'adguard-family', name: 'AdGuard Aile', host: 'family.adguard-dns.com',
+      note: 'Reklamlara ek olarak yetişkin içerikli siteleri de engeller; güvenli aramayı açar.' },
+    { id: 'mullvad', name: 'Mullvad', host: 'adblock.dns.mullvad.net',
+      note: 'Gizlilik odaklı; reklam ve izleyicileri engeller.' },
+  ];
+  let provider = store.get('provider', 'adguard');
+  const renderProviders = () => {
+    const box = $('providers'); box.innerHTML = '';
+    const p = PROVIDERS.find((x) => x.id === provider) || PROVIDERS[0];
+    for (const x of PROVIDERS) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = x.name;
+      b.setAttribute('aria-pressed', String(x.id === p.id));
+      b.onclick = () => { provider = x.id; store.set('provider', provider); renderProviders(); };
+      box.append(b);
+    }
+    $('dnsHost').textContent = p.host;
+    $('providerNote').textContent = p.note;
+  };
+  renderProviders();
+
+  $('copy').onclick = async () => {
+    const text = $('dnsHost').textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const r = document.createRange(); r.selectNodeContents($('dnsHost'));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { document.execCommand('copy'); } catch {}
+      s.removeAllRanges();
+    }
+    toast('Kopyalandı: ' + text);
+  };
+
+  // ---------- Koruma denetimi
+  // Bilinen reklam sunucularına istek atar; hiçbiri yanıt vermezse koruma açıktır.
+  const PROBES = [
+    'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js',
+    'https://static.doubleclick.net/instream/ad_status.js',
+    'https://adservice.google.com/adsid/integrator.js',
+  ];
+  // Karşılaştırma için reklam olmayan bir adres: internet var mı?
+  const CONTROL = 'https://www.gstatic.com/generate_204';
+
+  const reach = async (url) => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6000);
+    try {
+      await fetch(url + (url.includes('?') ? '&' : '?') + '_=' + Date.now(),
+        { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
+      return true;
+    } catch { return false; } finally { clearTimeout(timer); }
+  };
+
+  const setStatus = (kind, icon, title, text) => {
+    $('status').className = 'status ' + kind;
+    $('badge').textContent = icon;
+    $('statusTitle').textContent = title;
+    $('statusText').textContent = text;
+  };
+
+  const check = async () => {
+    setStatus('', '…', 'Reklam koruması denetleniyor…', 'Birkaç saniye sürer.');
+    if (!navigator.onLine) { setStatus('', '!', 'İnternet bağlantısı yok', 'Bağlanınca yeniden denetleyin.'); return; }
+    const [online, ...ads] = await Promise.all([reach(CONTROL), ...PROBES.map(reach)]);
+    const blocked = ads.filter((ok) => !ok).length;
+    if (!online && blocked === PROBES.length) {
+      setStatus('', '!', 'Denetlenemedi', 'İnternet bağlantınızı kontrol edip yeniden deneyin.');
+    } else if (blocked === PROBES.length) {
+      setStatus('ok', '✓', 'Reklam koruması açık', 'Reklam sunucularına erişim engelleniyor.');
+    } else if (blocked > 0) {
+      setStatus('bad', '!', 'Koruma kısmen açık', `Denetlenen ${PROBES.length} reklam sunucusundan ${blocked} tanesi engelli. Aşağıdaki kurulumu kullanın.`);
+    } else {
+      setStatus('bad', '✕', 'Reklam koruması kapalı', 'Aşağıdaki adımlarla bir dakikada açabilirsiniz.');
+    }
+  };
+  $('recheck').onclick = check;
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+  check();
+
+  // ---------- Ana ekrana ekleme
+  let installEvt = null;
+  addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault(); installEvt = e; $('install').style.display = 'inline-flex';
+  });
+  $('install').onclick = async () => {
+    if (!installEvt) return;
+    installEvt.prompt(); await installEvt.userChoice; installEvt = null;
+    $('install').style.display = 'none';
+  };
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>

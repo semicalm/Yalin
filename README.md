@@ -4,14 +4,11 @@
 
 Reklam ve izleyici engelleyen, yalın ve hafif bir Android tarayıcısı (Kotlin + Android WebView).
 
-## İndir
+## Kullan
 
-En güncel APK: **[Sürümler → son-surum](../../releases/tag/son-surum)** → `Yalin.apk`
+**Web sürümü (kurulum gerektirmez):** https://semicalm.github.io/Taray-c-m/
 
-Telefonda açıp kurun (ilk seferde "bilinmeyen kaynaklardan yükleme" izni istenir).
-Her `main` gönderiminde GitHub Actions APK'yı yeniden derleyip bu sürümü günceller.
-
-## Özellikler
+Telefonda açın, Chrome menüsünden **Ana ekrana ekle**ye
 
 - **Reklam engelleme**: Sayfadaki her istek kontrol edilir, engel listesindeki alan
   adlarına (ve alt alan adlarına) giden istekler boş yanıtla kesilir.
